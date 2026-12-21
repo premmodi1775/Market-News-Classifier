@@ -33,7 +33,11 @@ def insert_news(news_text, category):
         (news_text, category)
     )
 
+    news_id = cursor.lastrowid
+
     connection.commit()
     connection.close()
 
     print("News saved successfully!")
+
+    return news_id
